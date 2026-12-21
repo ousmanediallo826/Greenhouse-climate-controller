@@ -84,6 +84,29 @@ class Greenhouse
                  (void)toleranceC;
 
             }
+            void tick(double measuredC)
+            {
+                sensor.sample(measuredC);
+               double temp{sensor.getC()};
+               if(temp < targetC - toleranceC)
+               {
+                //std::cout << "too cold." << '\n';
+                heater.setPower(100);
+                fanOn = false;
+                
+               }
+               else if(temp  > targetC + toleranceC)
+               {
+                heater.setPower(0);
+                fanOn = true;
+                //std::cout << "too hot." << '\n';
+               }
+               else {
+                heater.setPower(30);
+                fanOn = false;
+
+               }
+            }
             
 
 
@@ -129,8 +152,21 @@ int main()
       std::cout << std::boolalpha << c.isOn() << '\n';
 
 
+    Greenhouse gh("GH-1");          // or whatever id you like
 
-      Greenhouse gh("GH-1");
-      gh.report();
+    gh.tick(18.0);
+    gh.report();
+    
+    gh.tick(22.5);
+    gh.report();
+    
+    gh.tick(23.5);
+    gh.report();
+    
+    gh.tick(27.0);
+    gh.report();
+    
+    gh.tick(200.0);     // should be ignored by the sensor
+    gh.report();
     return 0;
 }
