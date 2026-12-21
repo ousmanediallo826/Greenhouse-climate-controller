@@ -64,6 +64,38 @@ class Heater
         int powerPercent{ 0 };
 };
 
+class Greenhouse 
+{
+    public:
+        Greenhouse( const std::string& sensorId, double target = 22.0, double tolerance = 1.5)
+            : 
+            sensor{ sensorId }, 
+            heater{},
+            fanOn{false},
+            targetC{ (target < 10.0) ? 10.0 : (target > 35.0 ? 35.0 : target) }, 
+            toleranceC{ tolerance}
+            {}
+
+            void report() const
+            {
+                std::cout << "[" << sensor.getId() <<"]  temp " << sensor.getC() 
+                << " C |  target " << targetC << "  | heater " 
+                 << heater.getPower() << "%  |  fan " << (fanOn ? "on" : "off") << '\n';
+                 (void)toleranceC;
+
+            }
+            
+
+
+
+    private:
+        TempSensor sensor;
+        Heater heater;
+        bool fanOn{ false};
+        double targetC;
+        double toleranceC;
+};
+
 int main()
 {
     TempSensor s{ "GH-1" };
@@ -95,5 +127,10 @@ int main()
       c.setPower(-5);
        std::cout << c.getPower() << '\n';
       std::cout << std::boolalpha << c.isOn() << '\n';
+
+
+
+      Greenhouse gh("GH-1");
+      gh.report();
     return 0;
 }
