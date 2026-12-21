@@ -118,55 +118,19 @@ class Greenhouse
         double targetC;
         double toleranceC;
 };
-
 int main()
 {
-    TempSensor s{ "GH-1" };
-    s.getId();
-    s.getC();
-    s.PrintLine();
-    s.sample(21.5);
-    s.getC();
-    s.PrintLine();
-    s.sample(200.0);
-    s.getC();
-     s.PrintLine();
-     s.sample(-12.3);
-     s.getC();
-     s.PrintLine();
-    //  s.tenthsC = 999;
-      s.getC();
+    // Test 1 – normal creation + report
+    Greenhouse gh("GH-1");
+    gh.report();
 
-
-      Heater c {};
-       std::cout << std::boolalpha << c.isOn() << '\n';
-      c.setPower(60);
-      std::cout << c.getPower() << '\n';
-      std::cout << std::boolalpha << c.isOn() << '\n';
-      c.setPower(150);
-       std::cout << c.getPower() << '\n';
-      std::cout << std::boolalpha << c.isOn() << '\n';
-       std::cout << c.getPower() << '\n';
-      c.setPower(-5);
-       std::cout << c.getPower() << '\n';
-      std::cout << std::boolalpha << c.isOn() << '\n';
-
-
-    Greenhouse gh("GH-1");          // or whatever id you like
-
+    // Test 2 – cold reading
     gh.tick(18.0);
     gh.report();
-    
-    gh.tick(22.5);
-    gh.report();
-    
-    gh.tick(23.5);
-    gh.report();
-    
+
+    // Test 3 – hot reading
     gh.tick(27.0);
     gh.report();
-    
-    gh.tick(200.0);     // should be ignored by the sensor
-    gh.report();
+
     return 0;
 }
