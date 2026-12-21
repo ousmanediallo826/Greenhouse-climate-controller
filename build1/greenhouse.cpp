@@ -38,6 +38,32 @@ class TempSensor
         int tenthsC{ 200 };
 };
 
+
+class Heater
+{
+    public:
+
+
+        void setPower(int p) 
+        {
+            if(p < 0) { powerPercent = 0;}
+            else if(p > 100) { powerPercent = 100;}
+            else {powerPercent = p;}
+
+        }
+        int getPower() const
+        {
+            return powerPercent;
+        }
+        bool isOn() const
+        {
+            return powerPercent != 0;
+        }
+
+    private:
+        int powerPercent{ 0 };
+};
+
 int main()
 {
     TempSensor s{ "GH-1" };
@@ -53,7 +79,21 @@ int main()
      s.sample(-12.3);
      s.getC();
      s.PrintLine();
-     s.tenthsC = 999;
+    //  s.tenthsC = 999;
       s.getC();
+
+
+      Heater c {};
+       std::cout << std::boolalpha << c.isOn() << '\n';
+      c.setPower(60);
+      std::cout << c.getPower() << '\n';
+      std::cout << std::boolalpha << c.isOn() << '\n';
+      c.setPower(150);
+       std::cout << c.getPower() << '\n';
+      std::cout << std::boolalpha << c.isOn() << '\n';
+       std::cout << c.getPower() << '\n';
+      c.setPower(-5);
+       std::cout << c.getPower() << '\n';
+      std::cout << std::boolalpha << c.isOn() << '\n';
     return 0;
 }
